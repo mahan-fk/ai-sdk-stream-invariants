@@ -1,0 +1,14 @@
+{
+  "issue": "vercel/ai#18831",
+  "url": "https://github.com/vercel/ai/issues/18831",
+  "title": "@ai-sdk/langchain: reused toolCallId across LangGraph steps loses the later tool lifecycle",
+  "opened": "2026-08-13",
+  "closed": "2026-08-18",
+  "fixPr": "vercel/ai#18837",
+  "fixedIn": "@ai-sdk/langchain@3.0.67",
+  "provenance": "Minimal reproduction transcribed from the public issue report by hand; not a captured production stream. Chunk shapes follow ai@6.0.348 (UIMessageChunk, node_modules/ai/dist/index.d.ts). Step 2 reuses the provider toolCallId of step 1; buggy.jsonl models the stream-global tool-call dedup suppressing the second tool-input-start while its tool-input-delta / tool-input-available / tool-output-available still arrive.",
+  "buggyExpects": ["INV-02"],
+  "fixedExpects": [],
+  "buggyAloneValid": false,
+  "requiresSource": false
+}

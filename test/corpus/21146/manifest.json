@@ -1,0 +1,15 @@
+{
+  "issue": "vercel/ai#21146",
+  "url": "https://github.com/vercel/ai/issues/21146",
+  "title": "@ai-sdk/langchain: values-only streams (nostream tag) silently drop tool-input-start and tool-output-available for completed tool calls",
+  "opened": "2026-09-18",
+  "closed": "2026-09-18",
+  "fixPr": "vercel/ai#21155",
+  "fixedIn": "@ai-sdk/langchain@3.0.107",
+  "provenance": "Minimal reproduction transcribed from the public issue report by hand; not a captured production stream. Chunk shapes follow ai@6.0.348 (UIMessageChunk, node_modules/ai/dist/index.d.ts). source-events.jsonl models the completed LangGraph executor tool call the issue describes; buggy.jsonl is the resulting values-only UI stream.",
+  "buggyExpects": ["COMP-01"],
+  "fixedExpects": [],
+  "buggyAloneValid": true,
+  "requiresSource": true,
+  "notes": "buggy.jsonl is well-formed: the validity oracle alone cannot catch this failure (buggyAloneValid records that expectation); the completeness differ against source-events.jsonl is required to flag COMP-01."
+}

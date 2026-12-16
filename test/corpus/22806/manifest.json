@@ -1,0 +1,16 @@
+{
+  "issue": "vercel/ai#22806",
+  "url": "https://github.com/vercel/ai/issues/22806",
+  "title": "LangChain direct model streams drop tool_call_chunks during UI conversion",
+  "opened": "2026-10-11",
+  "closed": "2026-10-13",
+  "fixPr": null,
+  "fixedIn": null,
+  "upstreamFix": "none-closed-without-fix",
+  "provenance": "Minimal reproduction transcribed from the public issue report by hand; not a captured production stream. Chunk shapes follow ai@6.0.348 (UIMessageChunk, node_modules/ai/dist/index.d.ts). source-events.jsonl models the two tool calls carried by the direct model stream (AIMessageChunk tool_call_chunks), transcribed into the corpus SourceToolEvent shape.",
+  "buggyExpects": ["COMP-01"],
+  "fixedExpects": [],
+  "buggyAloneValid": true,
+  "requiresSource": true,
+  "notes": "Closed 2026-10-13 without a fix PR or fix release; fixed.jsonl is a normative reconstruction of the behavior the issue asked for (both tool lifecycles preserved), not the output of any shipped @ai-sdk/langchain release. Upstream labeled the issue discovery:audit (see parent vercel/ai#23280): it was audit-generated, not a production incident. With source events, COMP-01 fires for call_2."
+}

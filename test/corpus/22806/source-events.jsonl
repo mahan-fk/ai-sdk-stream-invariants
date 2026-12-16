@@ -1,0 +1,4 @@
+{"type": "on_tool_start", "step": 1, "toolCallId": "call_1", "toolName": "get_weather"}
+{"type": "on_tool_end", "step": 1, "toolCallId": "call_1", "toolName": "get_weather"}
+{"type": "on_tool_start", "step": 1, "toolCallId": "call_2", "toolName": "get_time"}
+{"type": "on_tool_end", "step": 1, "toolCallId": "call_2", "toolName": "get_time"}

@@ -1,0 +1,15 @@
+{
+  "issue": "vercel/ai#11415",
+  "url": "https://github.com/vercel/ai/issues/11415",
+  "title": "Bug in langchain adapter: toBaseMessages creates orphaned AIMessages with tool_calls in multi-turn conversations",
+  "opened": "2025-12-23",
+  "closed": "2026-01-05",
+  "fixPr": "vercel/ai#11417",
+  "fixedIn": "unknown-Jan-2026-release",
+  "provenance": "Minimal reproduction transcribed from the public issue report by hand; not a captured production stream. Chunk shapes follow ai@6.0.348 (UIMessageChunk, node_modules/ai/dist/index.d.ts). The issue's values events carry the full message history; buggy.jsonl models step 2 re-emitting the step-1 ancestor lifecycle for the same toolCallId.",
+  "buggyExpects": ["INV-05"],
+  "fixedExpects": [],
+  "buggyAloneValid": false,
+  "requiresSource": false,
+  "notes": "The resurrection spans steps (step 2 re-emits call_1, completed in step 1), so INV-05 is the expected code; a same-step duplicate would additionally trip INV-04. fixedIn is labeled unknown: the fix (PR #11417, merged 2026-01-05) could not be pinned to a @ai-sdk/langchain release; 3.0.19 was checked and rejected (npm shows it published 2026-07-09, and no 3.0.x existed in Jan 2026; the versions published Jan 5-6 2026 were 2.0.7 through 2.0.15)."
+}

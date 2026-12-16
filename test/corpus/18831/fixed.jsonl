@@ -1,0 +1,20 @@
+{"type": "start"}
+{"type": "start-step"}
+{"type": "text-start", "id": "text_1"}
+{"type": "text-delta", "id": "text_1", "delta": "Checking the weather in Paris."}
+{"type": "text-end", "id": "text_1"}
+{"type": "tool-input-start", "toolCallId": "call_1", "toolName": "get_weather"}
+{"type": "tool-input-delta", "toolCallId": "call_1", "inputTextDelta": "{\"city\":\"Paris\"}"}
+{"type": "tool-input-available", "toolCallId": "call_1", "toolName": "get_weather", "input": {"city": "Paris"}}
+{"type": "tool-output-available", "toolCallId": "call_1", "output": {"temperatureC": 18, "condition": "cloudy"}}
+{"type": "finish-step"}
+{"type": "start-step"}
+{"type": "text-start", "id": "text_2"}
+{"type": "text-delta", "id": "text_2", "delta": "Also getting tomorrow's forecast."}
+{"type": "text-end", "id": "text_2"}
+{"type": "tool-input-start", "toolCallId": "call_1", "toolName": "get_weather"}
+{"type": "tool-input-delta", "toolCallId": "call_1", "inputTextDelta": "{\"city\":\"Paris\",\"date\":\"tomorrow\"}"}
+{"type": "tool-input-available", "toolCallId": "call_1", "toolName": "get_weather", "input": {"city": "Paris", "date": "tomorrow"}}
+{"type": "tool-output-available", "toolCallId": "call_1", "output": {"temperatureC": 20, "condition": "sunny"}}
+{"type": "finish-step"}
+{"type": "finish"}

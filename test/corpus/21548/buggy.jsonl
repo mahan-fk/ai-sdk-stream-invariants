@@ -1,0 +1,7 @@
+{"type": "start"}
+{"type": "start-step"}
+{"type": "tool-output-available", "toolCallId": "call_1", "output": {"temperatureC": 18, "condition": "cloudy"}}
+{"type": "tool-input-start", "toolCallId": "call_1", "toolName": "get_weather"}
+{"type": "tool-input-available", "toolCallId": "call_1", "toolName": "get_weather", "input": {"city": "Paris"}}
+{"type": "finish-step"}
+{"type": "finish"}

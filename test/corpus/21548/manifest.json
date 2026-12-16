@@ -1,0 +1,14 @@
+{
+  "issue": "vercel/ai#21548",
+  "url": "https://github.com/vercel/ai/issues/21548",
+  "title": "[Bug] @ai-sdk/langchain: tool-output-available emitted BEFORE tool-input-start for bare ToolMessage in messages mode",
+  "opened": "2026-09-26",
+  "closed": "2026-09-28",
+  "fixPr": "vercel/ai#21552",
+  "fixedIn": "@ai-sdk/langchain@3.0.119",
+  "provenance": "Minimal reproduction transcribed from the public issue report by hand; not a captured production stream. Chunk shapes follow ai@6.0.348 (UIMessageChunk, node_modules/ai/dist/index.d.ts). The issue concerns a bare ToolMessage in messages mode with no preceding AIMessageChunk; buggy.jsonl emits tool-output-available before any tool-input-start.",
+  "buggyExpects": ["INV-01"],
+  "fixedExpects": [],
+  "buggyAloneValid": false,
+  "requiresSource": false
+}
