@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "verbatimModuleSyntax": true,
+    "moduleResolution": "bundler",
+    "target": "ES2023",
+    "module": "ESNext",
+    "lib": ["ES2023", "DOM"],
+    "types": ["bun"],
+    "noEmit": true,
+    // skip third-party .d.ts depth; our own code stays under full strict
+    "skipLibCheck": true
+  },
+  "include": ["src", "test", "bench", "scripts"]
+}
