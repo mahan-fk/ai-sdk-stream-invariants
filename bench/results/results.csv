@@ -1,0 +1,10 @@
+benchmark,scale,unit,median,p95
+checkStream,106 chunks,chunks/ms,1143.239,1546.813
+checkStream,106 chunks,chunks/sec,1143239,1546813
+checkStream,990 chunks,chunks/ms,1514.822,1800.514
+checkStream,990 chunks,chunks/sec,1514822,1800514
+checkStream,9999 chunks,chunks/ms,1326.084,1476.001
+checkStream,9999 chunks,chunks/sec,1326084,1476001
+checkCompleteness,9999 chunks,ms,1.818,2.616
+parseJsonlStream,9999 chunks,bytes/sec,151939695,163265105
+cliColdStart,28 chunks fixture,ms,35.1,38.8

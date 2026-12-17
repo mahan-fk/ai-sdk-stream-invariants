@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "script": "bench/bench.ts",
+    "seed": 20261216,
+    "runs": 30,
+    "cliRuns": 5
+  },
+  "environment": {
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "totalMemBytes": 4237889536,
+    "bunVersion": "1.3.14",
+    "aiVersion": "6.0.348",
+    "timestamp": "2026-12-17T00:38:47.260Z"
+  },
+  "checkStream": [
+    {
+      "label": "small",
+      "steps": 8,
+      "chunks": 106,
+      "medianMs": 0.09,
+      "p95Ms": 0.169,
+      "medianChunksPerMs": 1143.239,
+      "p95ChunksPerMs": 1546.813,
+      "medianChunksPerSec": 1143239,
+      "p95ChunksPerSec": 1546813
+    },
+    {
+      "label": "medium",
+      "steps": 76,
+      "chunks": 990,
+      "medianMs": 0.653,
+      "p95Ms": 0.925,
+      "medianChunksPerMs": 1514.822,
+      "p95ChunksPerMs": 1800.514,
+      "medianChunksPerSec": 1514822,
+      "p95ChunksPerSec": 1800514
+    },
+    {
+      "label": "large",
+      "steps": 769,
+      "chunks": 9999,
+      "medianMs": 7.506,
+      "p95Ms": 8.627,
+      "medianChunksPerMs": 1326.084,
+      "p95ChunksPerMs": 1476.001,
+      "medianChunksPerSec": 1326084,
+      "p95ChunksPerSec": 1476001
+    }
+  ],
+  "checkCompleteness": {
+    "chunks": 9999,
+    "expectations": 769,
+    "violations": 0,
+    "medianMs": 1.818,
+    "p95Ms": 2.616
+  },
+  "parseJsonlStream": {
+    "chunks": 9999,
+    "bytes": 662800,
+    "medianMs": 4.359,
+    "p95Ms": 5.562,
+    "medianBytesPerSec": 151939695,
+    "p95BytesPerSec": 163265105
+  },
+  "cliColdStart": {
+    "fixtureChunks": 28,
+    "medianMs": 35.1,
+    "p95Ms": 38.8,
+    "timesMs": [
+      38.8,
+      36.9,
+      34.3,
+      35.1,
+      33.8
+    ]
+  }
+}
