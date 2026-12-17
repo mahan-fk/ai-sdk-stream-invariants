@@ -22,6 +22,20 @@ interface ToolCallState {
   outputDone: boolean;
 }
 
+// Input identity of a tool lifecycle, taken from its tool-input-available chunk; JSON key order is
+// part of the signature, which is fine because a replay re-emits the identical value. Unserializable
+// inputs (e.g. circular payloads) have no signature: they never match, so replay detection with such
+// a payload is skipped rather than crashing the validator on hostile input.
+function inputSignatureOf(
+  chunk: Extract<ToolLifecycleChunk, { type: 'tool-input-available' }>,
+): string | undefined {
+  try {
+    return JSON.stringify([chunk.toolName ?? null, chunk.input ?? null]);
+  } catch {
+    return undefined;
+  }
+}
+
 export class UiStreamStateMachine {
   private startSeen = false;
   private errorSeen = false;
@@ -37,6 +51,10 @@ export class UiStreamStateMachine {
   private readonly openTextParts = new Set<string>();
   private readonly seenTextPartIds = new Set<string>();
   private readonly openReasoningParts = new Set<string>();
+  // toolCallId -> input signature of the most recent tool-input-available for that call
+  private readonly lastInputSignatures = new Map<string, string>();
+  // toolCallId -> input signature of the lifecycle that delivered output in an earlier step
+  private readonly closedInputSignatures = new Map<string, string>();
   private toolCallCount = 0;
   private textPartCount = 0;
 
@@ -51,6 +69,32 @@ export class UiStreamStateMachine {
           `chunk of type "${chunk.type}" arrived after the error chunk; error terminates the stream`,
           chunkIndex,
           null,
+          null,
+        ),
+      );
+      if (!this.startSeen && chunk.type !== 'start') {
+        violations.push(
+          this.violation(
+            'INV-10',
+            `chunk of type "${chunk.type}" arrived before the leading start chunk`,
+            chunkIndex,
+            null,
+            null,
+          ),
+        );
+      }
+      return violations;
+    }
+
+    // finish terminates the stream the same way error does (INV-06); a repeated finish keeps its
+    // specific duplicate message from handleFinish instead of this generic one
+    if (this.finishSeen && chunk.type !== 'finish') {
+      violations.push(
+        this.violation(
+          'INV-06',
+          `chunk of type "${chunk.type}" arrived after the finish chunk; finish terminates the stream`,
+          chunkIndex,
+          this.step,
           null,
         ),
       );
@@ -90,8 +134,9 @@ export class UiStreamStateMachine {
         break;
       }
       case 'start-step': {
-        this.step += 1;
+        // steps are 1-based; chunks before the first start-step are step 0 in the differ and null in violations
         this.stepCount += 1;
+        this.step = this.stepCount;
         this.openSteps.add(this.step);
         break;
       }
@@ -207,13 +252,20 @@ export class UiStreamStateMachine {
     }
 
     const closedAtStep = this.completedToolCallSteps.get(toolCallId);
-    if (closedAtStep !== undefined && closedAtStep < this.step) {
-      // see vercel/ai#11415: a call that already delivered output in an earlier step must not be
-      // re-emitted; reuse without earlier closure stays legal (see vercel/ai#18831)
+    if (
+      closedAtStep !== undefined &&
+      closedAtStep < this.step &&
+      this.isAncestorReplay(chunk, toolCallId)
+    ) {
+      // see vercel/ai#11415: replaying a completed call's lifecycle in a later step resurrects the
+      // ancestor. A reused provider toolCallId re-opened with a fresh tool-input-start and NEW
+      // arguments is a legitimate second invocation instead (vercel/ai#18831), so a replay is
+      // recognized by input identity on tool-input-available, not by the id alone.
       violations.push(
         this.violation(
           'INV-05',
-          `chunk "${chunk.type}" re-emits tool call "${toolCallId}" at step ${this.step}; the call already closed at step ${closedAtStep}`,
+          `chunk "${chunk.type}" re-emits tool call "${toolCallId}" at step ${this.step}; ` +
+            `the call already closed at step ${closedAtStep} with the same input`,
           chunkIndex,
           this.step,
           toolCallId,
@@ -308,13 +360,34 @@ export class UiStreamStateMachine {
     return violations;
   }
 
+  /**
+   * True when this chunk re-delivers, in a later step, the exact input of a lifecycle that already
+   * delivered output in an earlier step (a vercel/ai#11415 ancestor replay). Only
+   * tool-input-available carries the payload the comparison keys on, so a replay is confirmed at
+   * that chunk; a reused id with fresh arguments is a new invocation and returns false.
+   */
+  private isAncestorReplay(chunk: ToolLifecycleChunk, toolCallId: string): boolean {
+    if (chunk.type !== 'tool-input-available') {
+      return false;
+    }
+    const closedSignature = this.closedInputSignatures.get(toolCallId);
+    return closedSignature !== undefined && closedSignature === inputSignatureOf(chunk);
+  }
+
   private applyToolTransitions(chunk: ToolLifecycleChunk, state: ToolCallState): void {
     switch (chunk.type) {
       case 'tool-input-start': {
         state.inputStarted = true;
         break;
       }
-      case 'tool-input-available':
+      case 'tool-input-available': {
+        state.inputConcluded = true;
+        const signature = inputSignatureOf(chunk);
+        if (signature !== undefined) {
+          this.lastInputSignatures.set(chunk.toolCallId, signature);
+        }
+        break;
+      }
       case 'tool-input-error': {
         state.inputConcluded = true;
         break;
@@ -323,6 +396,10 @@ export class UiStreamStateMachine {
       case 'tool-output-error':
       case 'tool-output-denied': {
         state.outputDone = true;
+        const closedSignature = this.lastInputSignatures.get(chunk.toolCallId);
+        if (closedSignature !== undefined) {
+          this.closedInputSignatures.set(chunk.toolCallId, closedSignature);
+        }
         const existing = this.completedToolCallSteps.get(chunk.toolCallId);
         if (existing === undefined || this.step < existing) {
           this.completedToolCallSteps.set(chunk.toolCallId, this.step);
