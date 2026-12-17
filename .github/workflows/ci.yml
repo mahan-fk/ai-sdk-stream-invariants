@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # setup-bun default (latest) is used rather than pinning; the corpus and
+      # coverage reference numbers were produced with bun 1.3.14.
+      - uses: oven-sh/setup-bun@v2
+
+      - name: install
+        run: bun install --frozen-lockfile
+
+      - name: lint
+        run: bun run lint
+
+      - name: typecheck
+        run: bun run typecheck
+
+      # Fast feedback: full suite without coverage.
+      - name: test
+        run: bun test
+
+      # Authoritative release gate: re-runs the checks with coverage
+      # thresholds and fixture-chart verification; the duplicate cost of
+      # running them after the steps above is accepted for gate authority.
+      - name: gate
+        run: bun run gate
+
+      # Bench smoke test, ubuntu only: timing values differ across CI
+      # hardware, so CI asserts only the exit code and that the results
+      # files exist.
+      - name: bench smoke
+        if: matrix.os == 'ubuntu-latest'
+        shell: bash
+        run: |
+          bun run bench
+          test -s bench/results/results.json && test -s bench/results/results.csv

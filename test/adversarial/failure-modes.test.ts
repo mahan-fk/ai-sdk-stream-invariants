@@ -1,6 +1,6 @@
 // Adversarial failure-mode tests: one test per documented degenerate input,
-// terminator rule, parser mode and robustness hazard. Each test names the mode
-// it pins. Step numbers in violations are 1-based (the state machine counts
+// terminator rule, parser mode and hostile-payload hazard. Each test names the
+// mode it pins. Step numbers in violations are 1-based (the state machine counts
 // start-step chunks from 1, mirroring the differ).
 
 import { describe, expect, it } from 'bun:test';
@@ -234,7 +234,7 @@ describe('adversarial failure modes', () => {
     });
   });
 
-  describe('robustness', () => {
+  describe('hostile payloads', () => {
     it('circular object payload does not hang checkStream', () => {
       const circular: Record<string, unknown> = {};
       circular.self = circular;

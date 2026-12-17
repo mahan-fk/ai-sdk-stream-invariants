@@ -5,11 +5,11 @@
 // agent's source events require?" A stream can pass validity and fail
 // completeness (silently dropped tool calls), which is why both are exposed.
 
+// AI SDK input adapter: structural guard plus coercion of parsed values into chunks.
+export { coerceAiSdkChunks, isAiSdkChunk } from './adapters/ai-sdk';
 // Input adapters: JSONL parsing plus deterministic stream and source-event fixtures.
 export { type JsonlParseError, parseJsonlStream } from './adapters/jsonl';
 export { type MockStreamOptions, mockSourceEvents, mockStream } from './adapters/mock';
-// AI SDK input adapter: structural guard plus coercion of parsed values into chunks.
-export { coerceAiSdkChunks, isAiSdkChunk } from './adapters/ai-sdk';
 // Protocol model.
 export { isKnownChunkType, type UiMessageChunk } from './core/chunks';
 // Completeness oracle: expected tool lifecycles vs. the lifecycles the stream delivered.

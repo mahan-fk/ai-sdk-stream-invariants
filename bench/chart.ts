@@ -75,6 +75,8 @@ const p = (line: string): void => {
 p(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" font-family="sans-serif">`,
 );
+// a11y: alternative text so screen readers and biome's noSvgWithoutTitle are satisfied.
+p('  <title>checkStream throughput vs stream size</title>');
 p(`  <rect width="${WIDTH}" height="${HEIGHT}" fill="white"/>`);
 p(
   `  <text x="${WIDTH / 2}" y="30" text-anchor="middle" font-size="18" font-weight="bold">` +
@@ -155,7 +157,7 @@ p(
 p(`  <text x="${MARGIN.left + 48}" y="${MARGIN.top + 18}" font-size="12">median</text>`);
 p(
   `  <line x1="${MARGIN.left + 120}" y1="${MARGIN.top + 14}" x2="${MARGIN.left + 148}"` +
-    ' y2="${MARGIN.top + 14}" stroke="#d62728" stroke-width="1.5" stroke-dasharray="6 4"/>',
+    ` y2="${MARGIN.top + 14}" stroke="#d62728" stroke-width="1.5" stroke-dasharray="6 4"/>`,
 );
 p(`  <text x="${MARGIN.left + 156}" y="${MARGIN.top + 18}" font-size="12">p95</text>`);
 
