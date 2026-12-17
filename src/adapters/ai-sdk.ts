@@ -38,7 +38,9 @@ export function coerceAiSdkChunks(
 // Mirrored from src/adapters/jsonl.ts so each adapter stays independently
 // importable without widening either file's public surface.
 function describeNonChunk(value: unknown): string {
-  if (typeof value !== 'object' || value === null) {
+  // Arrays pass `typeof === 'object'` but are not JSON objects; see the
+  // mirrored reasoning in src/adapters/jsonl.ts.
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
     return `not a UI message stream chunk: expected a JSON object, got ${describeJsonKind(value)}`;
   }
   const type = (value as Record<string, unknown>).type;

@@ -55,7 +55,10 @@ function describeThrown(error: unknown): string {
 // Mirrored in src/adapters/ai-sdk.ts: the guard-failure wording is the CLI's
 // contract for telling protocol-unknown types apart from malformed JSON.
 function describeNonChunk(value: unknown): string {
-  if (typeof value !== 'object' || value === null) {
+  // Arrays pass `typeof === 'object'` but are not JSON objects; without the
+  // Array.isArray check they would fall into the discriminator branch and the
+  // describeJsonKind 'array' case below would be unreachable.
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
     return `not a UI message stream chunk: expected a JSON object, got ${describeJsonKind(value)}`;
   }
   const type = (value as Record<string, unknown>).type;
