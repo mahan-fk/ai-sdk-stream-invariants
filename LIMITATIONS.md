@@ -8,7 +8,7 @@ Known limitations, accepted deliberately unless marked otherwise. Each entry nam
 
 3. **The protocol snapshot is `ai@6.0.348`.** The discriminator set in `src/core/chunks.ts` follows that release's published types. Chunk types introduced later count as `unknownChunks` (INV-11 fires only in strict mode); the adapter is structural by design and does not track new SDK releases automatically.
 
-4. **No branch-coverage metric.** bun 1.3.14 (the test runtime) reports lines and functions but not branches. The quality gate therefore enforces 100% lines + functions on all `src/` modules; a manual branch audit is documented in the test suites (`test/unit/differ.test.ts`, `test/unit/ai-sdk-adapter.test.ts`) as the compensating control.
+4. **No branch-coverage metric.** bun 1.3.14 (the test runtime) reports lines and functions but not branches. The quality gate therefore enforces an 85% floor on lines and functions across all `src/` modules; a manual branch audit is documented in the test suites (`test/unit/differ.test.ts`, `test/unit/ai-sdk-adapter.test.ts`) as the compensating control.
 
 5. **Adapter differential not yet wired end-to-end.** devDependencies pin `@ai-sdk/langchain` 3.0.66 (via the `@ai-sdk/langchain-prefixed` npm alias) and 3.0.67 for a planned differential replay, but no test or script drives both adapters through the same source events yet. The pins are preparation, not a working differential.
 
