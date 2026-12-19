@@ -6,11 +6,11 @@ Pre-publication checklist. Items marked AUTHOR need a decision only the reposito
 
 - [x] `bun test`: 299 pass / 0 fail / 4,701 expect() calls, 16 files
 - [x] `bun run gate`: 9/9 checks, `GATE PASSED — all checks green.`
-- [x] Git: 19 commits, tag `v0.1.0`, working tree will be committed before the archive is cut
-- [x] LICENSE: MIT, `Copyright (c) 2026 Mahan` — AUTHOR: confirm the holder line is what you want public
+- [x] Git: 22 commits, tag `v0.1.0`, clean working tree at packaging time
+- [x] LICENSE: MIT, `Copyright (c) 2026 Mahan` — holder line confirmed by the author (2026-12-19)
 - [x] package.json: `license: MIT`, bin `stream-invariants`, single runtime dep `commander@15.1.0`
 - [x] SECURITY.md, CHANGELOG.md, DECISIONS.md, LIMITATIONS.md, FAILURES.md, BENCHMARKS.md, docs/architecture.md present
-- [ ] AUTHOR: confirm the GitHub username, then decide whether the README authorship caveat should also disclose which corpus issues (if any) you reported yourself (#21146, #21548 were filed by `mahan-fk`; #18831 by `mdnanocom`). Current framing makes no personal claim — safe either way.
+- [x] GitHub username confirmed: `mahan-fk`. The README authorship caveat discloses that issues #21146 and #21548 were reported by the repository author (`mahan-fk`) and #18831 by `mdnanocom`; no upstream-fix authorship is claimed and #22806 gets no fix version.
 
 ## 2. Repository description and topics (paste-ready)
 
@@ -26,13 +26,15 @@ Topics (10):
 vercel-ai-sdk  ai-sdk  streaming  stream-validation  llm-agents  typescript  developer-tools  testing  vitest  ci
 ```
 
-## 3. Placeholders to replace after the repo URL exists
+## 3. Repository-URL check (already applied 2026-12-19)
+
+All `[GITHUB_REPOSITORY_URL]` placeholders in this repository were replaced with `https://github.com/mahan-fk/ai-sdk-stream-invariants`. Verify before pushing (expect no output):
 
 ```bash
-grep -rn "GITHUB_REPOSITORY_URL" README.md LINKEDIN_POST.md   # replace all with the real URL
+grep -rn "GITHUB_REPOSITORY_URL" README.md LINKEDIN_POST.md RELEASE_CHECKLIST.md   # no matches expected
 ```
 
-Also replace `<owner>` in the badge URLs below. Nothing else in the README contains placeholders.
+Nothing else in the README contains placeholders.
 
 ## 4. After first push
 
@@ -40,7 +42,7 @@ Also replace `<owner>` in the badge URLs below. Nothing else in the README conta
 - [ ] After the first green run, add the CI badge as the only status badge, on line 5 of the README (before the status paragraph):
 
 ```markdown
-[![CI](https://github.com/<owner>/ai-sdk-stream-invariants/actions/workflows/ci.yml/badge.svg)](https://github.com/<owner>/ai-sdk-stream-invariants/actions/workflows/ci.yml)
+[![CI](https://github.com/mahan-fk/ai-sdk-stream-invariants/actions/workflows/ci.yml/badge.svg)](https://github.com/mahan-fk/ai-sdk-stream-invariants/actions/workflows/ci.yml)
 ```
 
 - [ ] Verify the workflow filename is `ci.yml` in the repo's Actions URL before pasting (a wrong filename renders a broken badge).
@@ -66,14 +68,14 @@ First tagged release.
 ## 6. Security and hygiene
 
 - [x] SECURITY.md present (trust model: offline validator, untrusted input is data)
-- [ ] Run `git log -p | grep -iE "api[_-]?key|secret|token" | head` once before pushing (expected: no hits)
+- [ ] Run `git log -p | grep -iE "api[_-]?key|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|github_pat_|sk-[A-Za-z0-9]{20}|PRIVATE KEY|Bearer [A-Za-z0-9._-]{20}" | head` once before pushing (expected: no hits)
 - [x] .gitignore excludes node_modules; no local paths in committed files
 - [x] GitHub Actions permissions: workflow uses default contents/read-only; no secrets required (verified in ci.yml)
 
 ## 7. Manual verification (fresh clone)
 
 ```bash
-git clone <repo> && cd ai-sdk-stream-invariants
+git clone https://github.com/mahan-fk/ai-sdk-stream-invariants && cd ai-sdk-stream-invariants
 bun install
 bun test                     # expect: 299 pass, 0 fail
 bun run gate                 # expect: GATE PASSED
@@ -84,4 +86,4 @@ Then open the README on github.com and check: the Mermaid diagram renders, the `
 
 ## 8. LinkedIn launch
 
-This repository is post #1 in the campaign order (see the campaign PUBLICATION_PLAN). The final post is `LINKEDIN_POST.md` in this repo; replace its `[GITHUB_REPOSITORY_URL]`, do one human editorial pass, and link the release (not the tree) if you want the tag visible.
+This repository is post #1 in the campaign order (see the campaign PUBLICATION_PLAN). The final post is `LINKEDIN_POST.md` in this repo (the repository URL is already in the post body); do one human editorial pass, and link the release (not the tree) if you want the tag visible.

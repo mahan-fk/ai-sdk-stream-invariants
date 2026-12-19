@@ -15,14 +15,14 @@ I built a standalone checker with two oracles:
 - A validity oracle: a state machine keyed by (step, toolCallId) enforcing 11 ordering invariants (tool output before input, deltas with no start, ancestor tool calls resurrected in later steps).
 - A completeness oracle: derives the tool lifecycles the agent's source events required, then diffs them against what the stream actually delivered.
 
-Why two? Issues #21146 and #22806 produced streams that pass every ordering rule while silently dropping tool calls. No state machine over the stream alone can detect an absence — you need the agent's own events as ground truth. That is the difference between valid and complete, and the reason this tool exists.
+Why two? Issues #21146 and #22806 produced streams that pass every ordering rule while silently dropping tool calls. No state machine over the stream alone can detect an absence — you need the agent's own events as ground truth. That gap is the whole reason for the second oracle.
 
-Honest limitation: every fixture is a minimal reproduction hand-transcribed from the public issue reports, not a captured production stream.
+Every fixture is a minimal reproduction hand-transcribed from the public issue reports, not a captured production stream — worth remembering before generalizing from five cases.
 
-Repo: [GITHUB_REPOSITORY_URL]
+Repo: https://github.com/mahan-fk/ai-sdk-stream-invariants
 
-If you build agents on this SDK, clone it, run `bun test`, then:
-`bun src/cli/index.ts check test/corpus/18831/buggy.jsonl`
+If you build agents on this SDK, clone it, run bun test, then:
+bun src/cli/index.ts check test/corpus/18831/buggy.jsonl
 and watch INV-02 fire on a stream a reducer would happily consume.
 
 #VercelAISdk #LangGraph
@@ -32,7 +32,7 @@ and watch INV-02 fire on a stream a reducer would happily consume.
 ## Posting notes (not part of the post)
 
 - Hook rationale: first line is a first-person declaration ("I turned...") with three hard, checkable numbers (five bugs, 11 invariants, all five caught), no question opener, no "you"-addressed phrasing, no engagement bait. First 140 characters carry the whole claim.
-- Character count of the post body: 1521 characters (measured with code, excludes the heading and these notes), within the 1,200–2,000 target.
+- Character count of the post body: 1,551 characters (re-measured by code after the 2026-12-19 reconciliation edits; excludes the heading and these notes; includes the repository URL and hashtags), within the 1,200–2,000 target.
 - Hashtags: two narrow ones, written as searchable keywords in the copy too; no generic #AI.
 - Banned-phrase check: no "excited/thrilled", no "game changer", "revolutionary", "cutting-edge", "seamless", "next-generation"; no invented anecdotes; the bug count and issue numbers are verifiable in the repo's corpus.
 - First-comment fallback (if reach is weak or the link is moved to a comment): the runnable repro — `bun src/cli/index.ts check test/corpus/18831/buggy.jsonl` outputs two INV-02 violations and exits 1, on a stream a reducer accepts; corpus for #21146 with `--source` shows COMP-01 on a stream that passes every ordering rule.

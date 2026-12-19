@@ -2,7 +2,7 @@
 
 Validity and completeness checker for the Vercel AI SDK UI message stream: 11 invariants + a completeness oracle.
 
-**Status:** v0.1.0, pre-release. Not yet published to npm; no external users. Install from source (below). Source: [GITHUB_REPOSITORY_URL]
+**Status:** v0.1.0, pre-release. Not yet published to npm; no external users. Install from source (below). Source: https://github.com/mahan-fk/ai-sdk-stream-invariants
 
 `ai-sdk-stream-invariants` is a standalone checker for the Vercel AI SDK UI message stream protocol. It takes a recorded stream (JSONL, one chunk per line), replays it through a state machine that enforces the protocol's ordering and lifecycle invariants, and — given the agent's source tool events — diffs the tool lifecycles the stream delivered against the ones the source required. It ships as a CLI (`stream-invariants check`), a TypeScript library (`checkStream`, `checkCompleteness`, and friends), and a dependency-free Vitest matcher (`toMatchStreamInvariants()`). A valid stream is not a complete stream: this tool checks both properties.
 
@@ -25,7 +25,7 @@ Two of those five — [#21146](https://github.com/vercel/ai/issues/21146) and [#
 Install from source (the package is not yet on npm):
 
 ```bash
-git clone [GITHUB_REPOSITORY_URL] ai-sdk-stream-invariants
+git clone https://github.com/mahan-fk/ai-sdk-stream-invariants ai-sdk-stream-invariants
 cd ai-sdk-stream-invariants
 bun install
 ```
@@ -274,7 +274,7 @@ These are single-machine numbers for orientation, not a benchmark of the AI SDK 
 | [#22806](https://github.com/vercel/ai/issues/22806) | direct model streams drop tool chunks | closed without a fix | COMP-01 (needs `--source`) |
 | [#11415](https://github.com/vercel/ai/issues/11415) | ancestor lifecycle replayed in a later step | unknown (Jan 2026, 2.0.x era; honestly labeled in the manifest) | INV-05 |
 
-**Authorship caveat.** These are upstream bugs in `@ai-sdk/langchain`, fixed upstream by the Vercel AI SDK maintainers and contributors — the [#18831](https://github.com/vercel/ai/issues/18831) fix landed via PR [vercel/ai#18837](https://github.com/vercel/ai/pull/18837), authored by `ai-sdk-factory[bot]`. This repository only reproduces the bugs as fixtures; it makes no authorship claim about any upstream fix, and it does not patch the SDK — it validates streams.
+**Authorship caveat.** These are upstream bugs in `@ai-sdk/langchain`, fixed upstream by the Vercel AI SDK maintainers and contributors — the [#18831](https://github.com/vercel/ai/issues/18831) fix landed via PR [vercel/ai#18837](https://github.com/vercel/ai/pull/18837), authored by `ai-sdk-factory[bot]`. For the record: issues [#21146](https://github.com/vercel/ai/issues/21146) and [#21548](https://github.com/vercel/ai/issues/21548) were reported by this repository's author (`mahan-fk`); [#18831](https://github.com/vercel/ai/issues/18831) was reported by `mdnanocom`. This repository only reproduces the bugs as fixtures; it makes no authorship claim about any upstream fix, and it does not patch the SDK — it validates streams.
 
 ## What this does not do
 
